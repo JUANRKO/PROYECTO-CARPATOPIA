@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block title %}Factura{% endblock %}
+
+{% block content %}
+<div class="container mt-4" id="factura-content">
+  <div class="card p-4 shadow">
+    <h2 class="text-center mb-4">Factura</h2>
+
+    <div class="row">
+      <div class="col-md-6">
+        <p><strong>Cliente:</strong> {{ venta.Nombre_Cliente }}</p>
+        <p><strong>Fecha:</strong> {{ venta.Fecha_Compra }}</p>
+      </div>
+      <div class="col-md-6 text-md-end">
+        <p><strong>Empleado:</strong> {{ venta.Nombre_Empleado }}</p>
+        <p><strong>Forma de Pago:</strong> {{ venta.Forma_Pago }}</p>
+      </div>
+    </div>
+
+    <hr>
+
+    <table class="table table-bordered">
+      <thead class="table-light">
+        <tr>
+          <th>Producto</th>
+          <th>Cantidad</th>
+          <th>Precio Unitario (Bs)</th>
+          <th>Subtotal (Bs)</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in detalles %}
+        <tr>
+          <td>{{ item.Nombre_Producto }}</td>
+          <td>{{ item.Cantidad }}</td>
+          <td>{{ '%.2f'|format(item.Precio_Unitario) }}</td>
+          <td>{{ '%.2f'|format(item.Subtotal) }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <div class="text-end">
+      <h4>Total: Bs {{ '%.2f'|format(venta.Total_Compra) }}</h4>
+    </div>
+
+    <div class="mt-4 text-center">
+      <a href="{{ url_for('ventas.descargar_factura', id_compra=venta.ID_CompraCli) }}" class="btn btn-success">
+        Descargar como PDF
+      </a>
+      <a href="{{ url_for('ventas.registrar_venta') }}" class="btn btn-secondary">
+        Registrar otra venta
+      </a>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<!-- Aquí podrías poner otros scripts si los necesitas -->
+{% endblock %}

@@ -1,0 +1,76 @@
+<!-- templates/clientes.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Clientes</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='Compras.css') }}">
+</head>
+<body class="p-4">
+    <h2>Gestión de Clientes</h2>
+
+    <form method="POST" class="form-inline mb-3">
+        <input type="text" name="filtro" placeholder="Buscar por CI, nombre o teléfono"
+               class="form-control mr-2" value="{{ filtro }}">
+        <button type="submit" class="btn btn-primary">Buscar</button>
+    </form>
+
+    <button class="btn btn-success mb-3" data-toggle="modal" data-target="#modalAgregar">Agregar Cliente</button>
+
+    <table class="table table-bordered table-hover">
+        <thead>
+            <tr>
+                <th>CI</th>
+                <th>Nombre</th>
+                <th>Teléfono</th>
+                <th>Correo</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for c in clientes %}
+            <tr>
+                <td>{{ c[0] }}</td>
+                <td>{{ c[1] }}</td>
+                <td>{{ c[2] }}</td>
+                <td>{{ c[3] }}</td>
+                <td>
+                    <a href="{{ url_for('clientes.ver_compras_cliente', ci=c[0]) }}" class="btn btn-info btn-sm">Ver compras</a>
+                    <!-- Podrías agregar botones de editar o eliminar aquí -->
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- Modal Agregar Cliente -->
+    <div class="modal fade" id="modalAgregar" tabindex="-1">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <form method="POST" action="{{ url_for('clientes.agregar_cliente') }}">
+              <div class="modal-header">
+                <h5 class="modal-title">Agregar Cliente</h5>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+              </div>
+              <div class="modal-body">
+                  <input name="ci" class="form-control mb-2" placeholder="CI" required>
+                  <input name="nombre" class="form-control mb-2" placeholder="Nombre completo" required>
+                  <input name="telefono" class="form-control mb-2" placeholder="Teléfono">
+                  <input name="correo" class="form-control mb-2" placeholder="Correo">
+              </div>
+              <div class="modal-footer">
+                <button type="submit" class="btn btn-success">Guardar</button>
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+              </div>
+          </form>
+        </div>
+      </div>
+    </div>
+<!-- jQuery (necesario para Bootstrap 4) -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<!-- Bootstrap 4 JS -->
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+</body>
+</html>

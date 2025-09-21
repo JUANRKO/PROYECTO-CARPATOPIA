@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mantenedor de Productos</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='Compras.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #ccc;
+        }
+
+        form {
+            margin-top: 20px;
+        }
+
+        form input, form select {
+            margin: 5px;
+            padding: 5px;
+        }
+
+        .acciones button, .acciones input[type="submit"] {
+            margin-right: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h2>Mantenedor de Productos</h2>
+
+    <h3>Agregar Nuevo Producto</h3>
+    <form action="{{ url_for('mantenedor.agregar_producto') }}" method="post">
+        <input type="text" name="nombre" placeholder="Nombre del producto" required>
+        <input type="number" name="precio" placeholder="Precio" step="0.01" required>
+        <input type="number" name="stock" placeholder="Stock" required>
+
+        <label for="id_categoria">Categoría:</label>
+        <select name="id_categoria" id="id_categoria" required>
+            <option value="">Selecciona una categoría</option>
+            {% for categoria in categorias %}
+                <option value="{{ categoria[0] }}">{{ categoria[1] }}</option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Agregar</button>
+    </form>
+
+   
+    <h3>Listado de Productos</h3>
+    {% if productos %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Precio</th>
+                    <th>Stock</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for producto in productos %}
+                <tr>
+                    <td>{{ producto.nombre }}</td>
+                    <td>{{ producto.precio }}</td>
+                    <td>{{ producto.stock }}</td>
+                    <td class="acciones">
+                        <a href="/mantenedor/editar/{{ producto.id }}">
+                            <button type="button">Editar</button>
+                        </a>
+                        <form action="/mantenedor/eliminar/{{ producto.id }}" method="post" style="display:inline;">
+                            <input type="submit" value="Eliminar" onclick="return confirm('¿Estás seguro de eliminar este producto?');">
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No hay productos registrados.</p>
+    {% endif %}
+
+    <a href="/dashboard">← Volver al menu </a>
+</body>
+</html>

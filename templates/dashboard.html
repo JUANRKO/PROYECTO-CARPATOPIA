@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard - Sistema de Ventas</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='diseno2.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        .topbar button.activo {
+            background-color: #007bff;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <h2 class="usuario-info">Bienvenido, {{ session['usuario'] }} ({{ session['rol'] }})</h2>
+
+    <!-- Menú superior -->
+    <div class="topbar">
+        {% if session['rol'] == 'ADMIN' %}
+            <button onclick="mostrar('usuarios')"><i class="fas fa-users-cog"></i><span>Usuarios</span></button>
+            <button onclick="location.href='/mantenedor/productos'"><i class="fas fa-tools"></i><span>Mantenedor</span></button>
+            <button onclick="mostrar('ventas')"><i class="fas fa-shopping-cart"></i><span>Ventas</span></button>
+            <button onclick="mostrar('compras')"><i class="fas fa-truck-loading"></i><span>Compras</span></button>
+            <button onclick="mostrar('clientes')"><i class="fas fa-user-friends"></i><span>Clientes</span></button>
+            <button onclick="mostrar('proveedores')"><i class="fas fa-people-carry"></i><span>Proveedores</span></button>
+            <button onclick="mostrar('reportes')"><i class="fas fa-chart-line"></i><span>Reportes</span></button>
+            <button onclick="mostrar('acerca_de')"><i class="fas fa-info-circle"></i><span>Acerca de</span></button>
+        {% elif session['rol'] == 'EMPLEADO' %}
+            <button onclick="location.href='/compras'"><i class="fas fa-truck-loading"></i><span>Compras</span></button>
+            <button onclick="location.href='{{ url_for('clientes.listar_clientes') }}'">
+                <i class="fas fa-user-friends"></i><span>Clientes</span>
+                </button>
+
+            <button onclick="mostrar('registrar_venta')"><i class="fas fa-cash-register"></i><span>Registrar</span></button>
+            <button onclick="mostrar('ver_inventario')"><i class="fas fa-clipboard-list"></i><span>Inventario</span></button>
+            <button onclick="mostrar('consultar_productos')"><i class="fas fa-search"></i><span>Productos</span></button>
+            <button onclick="mostrar('consultar_productos')"><i class="fas fa-search"></i><span>Perfil de Empleado</span></button>
+            <button onclick="mostrar('perfil de empleado')"><i class="fas fa-chart-line"></i><span>Reportes</span></button>
+        {% elif session['rol'] == 'SUPERADMIN' %}
+            <button onclick="mostrar('usuarios')"><i class="fas fa-users-cog"></i><span>Usuarios</span></button>
+            <button onclick="location.href='/mantenedor/productos'"><i class="fas fa-tools"></i><span>Mantenedor</span></button>
+            <button onclick="mostrar('ventas')"><i class="fas fa-shopping-cart"></i><span>Ventas</span></button>
+            <button onclick="mostrar('compras')"><i class="fas fa-truck-loading"></i><span>Compras</span></button>
+            <button onclick="mostrar('clientes')"><i class="fas fa-user-friends"></i><span>Clientes</span></button>
+            <button onclick="mostrar('proveedores')"><i class="fas fa-people-carry"></i><span>Proveedores</span></button>
+            <button onclick="mostrar('registrar_venta')"><i class="fas fa-cash-register"></i><span>Registrar</span></button>
+            <button onclick="mostrar('ver_inventario')"><i class="fas fa-clipboard-list"></i><span>Inventario</span></button>
+            <button onclick="mostrar('consultar_productos')"><i class="fas fa-search"></i><span>Productos</span></button>
+            <button onclick="mostrar('reportes')"><i class="fas fa-chart-line"></i><span>Reportes</span></button>
+            <button onclick="mostrar('acerca_de')"><i class="fas fa-info-circle"></i><span>Acerca de</span></button>
+        {% endif %}
+        <button onclick="location.href='/logout'"><i class="fas fa-sign-out-alt"></i><span>Salir</span></button>
+    </div>
+
+    <!-- Secciones del sistema -->
+    <div class="contenido">
+        <div id="usuarios" class="seccion" style="display:none;"><h3>Gestión de Usuarios</h3></div>
+        <div id="mantenedor" class="seccion" style="display:none;"><h3>Mantenedor</h3></div>
+        <div id="ventas" class="seccion" style="display:none;"><h3>Ventas</h3></div>
+        <div id="compras" class="seccion" style="display:none;"><h3>Compras</h3></div>
+        <div id="clientes" class="seccion" style="display:none;"> 
+             <h3>Clientes</h3>
+             <div id="tabla-clientes">Cargando...</div>
+        </div>
+        <div id="proveedores" class="seccion" style="display:none;"><h3>Proveedores</h3></div>
+        <div id="reportes" class="seccion" style="display:none;"><h3>Reportes</h3></div>
+        <div id="acerca_de" class="seccion" style="display:none;"><h3>Acerca de</h3></div>
+        <div id="registrar_venta" class="seccion" style="display:none;"><h3>Registrar Venta</h3></div>
+        <div id="ver_inventario" class="seccion" style="display:none;"><h3>Ver Inventario</h3></div>
+
+
+        <!-- Sección visible por defecto solo para EMPLEADO -->
+        <div id="consultar_productos" class="seccion" style="display:{% if session['rol'] == 'EMPLEADO' %}block{% else %}none{% endif %};">
+            {% if productos %}
+                <p>Total productos cargados: {{ productos | length }}</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nombre del Producto</th>
+                            <th>Precio</th>
+                            <th>Stock</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for producto in productos %}
+                        <tr>
+                            <td>{{ producto.nombre }}</td>
+                            <td>{{ producto.precio }}</td>
+                            <td>{{ producto.stock }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p style="color: red;">⚠️ No hay productos disponibles en la base de datos.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <script>
+        function mostrar(id) {
+            const secciones = document.querySelectorAll('.seccion');
+            secciones.forEach(sec => sec.style.display = 'none');
+            const seleccionada = document.getElementById(id);
+            if (seleccionada) {
+                seleccionada.style.display = 'block';
+            }
+
+            // Botón activo
+            const botones = document.querySelectorAll('.topbar button');
+            botones.forEach(btn => btn.classList.remove('activo'));
+            if (event.target.tagName === 'SPAN' || event.target.tagName === 'I') {
+                event.target.closest('button').classList.add('activo');
+            } else {
+                event.target.classList.add('activo');
+            }
+        }
+    </script>
+</body>
+</html>

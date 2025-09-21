@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Compras</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='Compras.css') }}">
+</head>
+<body class="p-4">
+    <h2>Lista de Compras</h2>
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>ID Compra</th>
+                <th>Fecha</th>
+                <th>Cliente</th>
+                <th>Total</th>
+                <th>Forma de Pago</th>
+                <th>Empleado</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for c in compras %}
+            <tr>
+                <td>{{ c[0] }}</td>
+                <td>{{ c[1] }}</td>
+                <td>{{ c[2] }}</td>
+                <td>${{ c[3] }}</td>
+                <td>{{ c[4] }}</td>
+                <td>{{ c[5] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <hr>
+
+    <h4>Buscar Detalle por ID de Compra</h4>
+    <form method="POST" class="form-inline mb-3">
+        <input type="text" name="id_compra" placeholder="Ingrese ID de Compra" class="form-control mr-2">
+        <button type="submit" class="btn btn-primary">Buscar</button>
+    </form>
+
+    {% if detalles %}
+    <h5>Resultado:</h5>
+    <table class="table table-sm table-hover">
+        <thead>
+            <tr>
+                <th>Producto</th>
+                <th>Cantidad</th>
+                <th>Precio Unitario</th>
+                <th>Subtotal</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for d in detalles %}
+            <tr>
+                <td>{{ d[1] }}</td>
+                <td>{{ d[2] }}</td>
+                <td>${{ d[3] }}</td>
+                <td>${{ d[4] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <p><strong>Cliente:</strong> {{ detalles[0][5] }}</p>
+    <p><strong>Empleado:</strong> {{ detalles[0][6] }}</p>
+    <p><strong>Fecha:</strong> {{ detalles[0][7] }}</p>
+    <p><strong>Total Compra:</strong> ${{ detalles[0][8] }}</p>
+    {% endif %}
+</body>
+</html>

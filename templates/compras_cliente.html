@@ -1,0 +1,40 @@
+<!-- templates/compras_cliente.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Compras del Cliente</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='Compras.css') }}">
+</head>
+<body class="p-4">
+    <h4>Compras del cliente #{{ cliente_id }}</h4>
+    <a href="{{ url_for('clientes.listar_clientes') }}" class="btn btn-secondary mb-3">Volver</a>
+
+    <table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID Compra</th>
+            <th>Fecha</th>
+            <th>Total</th>
+            <th>Forma de Pago</th>
+            <th>Factura</th>  <!-- ✅ Nueva columna -->
+        </tr>
+    </thead>
+    <tbody>
+        {% for c in compras %}
+        <tr>
+            <td>{{ c[0] }}</td>
+            <td>{{ c[1] }}</td>
+            <td>${{ c[2] }}</td>
+            <td>{{ c[3] }}</td>
+            <td>
+                <a href="{{ url_for('ventas.generar_factura_pdf', id_compra=c[0]) }}" target="_blank">
+                    Ver Factura PDF
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+    </table>
+</body>
+</html>

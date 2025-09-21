@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registrar Venta</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='Compras.css') }}">
+</head>
+<body class="p-4">
+    <h2>Registrar Venta</h2>
+
+    <form method="POST" action="{{ url_for('ventas.guardar_venta') }}">
+        <!-- Selección de Cliente -->
+        <div>
+            <label>Cliente:</label>
+            <select name="cliente_id" required>
+                <option value="">-- Seleccionar --</option>
+                {% for cliente in clientes %}
+                    <option value="{{ cliente[0] }}">{{ cliente[1] }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <!-- Productos Dinámicos -->
+        <div id="productos-container">
+            <div class="producto">
+                <label>Producto:</label>
+                <select name="producto_id[]" required>
+                    <option value="">-- Seleccionar --</option>
+                    {% for producto in productos %}
+                        <option value="{{ producto[0] }}">{{ producto[1] }}</option>
+                    {% endfor %}
+                </select>
+
+                <label>Cantidad:</label>
+                <input type="number" name="cantidad[]" min="1" required>
+                <button type="button" onclick="eliminarProducto(this)">❌</button>
+            </div>
+        </div>
+
+        <button type="button" onclick="agregarProducto()">+ Añadir Producto</button>
+
+        <!-- Forma de pago -->
+        <div>
+            <label>Forma de Pago:</label>
+            <select name="forma_pago" required>
+                <option value="EFECTIVO">Efectivo</option>
+                <option value="TARJETA">Tarjeta</option>
+                <option value="TRANSFERENCIA">Transferencia</option>
+            </select>
+        </div>
+
+        <!-- Botón Guardar -->
+        <button type="submit" class="btn btn-primary">Guardar Venta</button>
+    </form>
+
+    <script>
+        function agregarProducto() {
+            const container = document.getElementById('productos-container');
+            const html = `
+                <div class="producto">
+                    <label>Producto:</label>
+                    <select name="producto_id[]" required>
+                        <option value="">-- Seleccionar --</option>
+                        {% for producto in productos %}
+                            <option value="{{ producto[0] }}">{{ producto[1] }}</option>
+                        {% endfor %}
+                    </select>
+                    <label>Cantidad:</label>
+                    <input type="number" name="cantidad[]" min="1" required>
+                    <button type="button" onclick="eliminarProducto(this)">❌</button>
+                </div>`;
+            container.insertAdjacentHTML('beforeend', html);
+        }
+
+        function eliminarProducto(btn) {
+            btn.parentElement.remove();
+        }
+    </script>
+</body>
+</html>
